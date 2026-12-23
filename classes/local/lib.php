@@ -22,7 +22,6 @@ use mod_cms\local\datasource\images as dsimages;
 use mod_cms\local\datasource\traits\hashcache;
 use mod_cms\local\model\{cms, cms_types};
 
-
 /**
  * Generic library functions for mod_cms.
  *

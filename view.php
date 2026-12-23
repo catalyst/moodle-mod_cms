@@ -22,8 +22,10 @@
  * @copyright 2023, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 use mod_cms\local\model\cms;
 use mod_cms\local\renderer;
+
 require_once('../../config.php');
 
 $id = optional_param('id', 0, PARAM_INT); // Course Module ID.

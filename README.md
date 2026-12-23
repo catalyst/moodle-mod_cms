@@ -4,6 +4,9 @@
 
 # Custom activity content types for Moodle
 
+> **Installation:** Install with Composer, a release ZIP, or Git. Git checkouts also require Composer
+> dependencies. See [Installation](#installation) for details.
+
 An activity module for managing custom defined content types which are 'first class' concepts in Moodle. This is to enable course author to think in proper concepts that matter to them and not worry about the rendering of each content type which will be defined centrally.
 
 ## Branches ##
@@ -20,20 +23,37 @@ The following maps the plugin version to use depending on your Moodle version.
 Step 1: Install the activity module
 -----------------------------------
 
-Using git submodule:
-```
-git submodule add -b MOODLE_401_STABLE git@github.com:catalyst/moodle-mod_cms.git mod/cms
-```
+Choose one of these methods:
 
-Or you can download as a zip from github
+1. **Composer:** From your Composer-managed Moodle project, run:
 
-https://github.com/catalyst/moodle-mod_cms/archive/refs/heads/main.zip
+   ```sh
+   composer require catalyst-it/moodle-mod_cms
+   ```
 
-Extract this into /path/to/moodle/mod/cms
+2. **ZIP:** Download the plugin ZIP from a [GitHub release](https://github.com/catalyst/moodle-mod_cms/releases),
+   the Moodle Marketplace, or CAMP. Install it through Moodle or extract it into Moodle's `public/mod/cms`
+   directory. Use the packaged plugin ZIP, not GitHub's automatically
+   generated source ZIP.
 
-Then run the Moodle upgrade as normal.
+3. **Git:** Clone the appropriate branch into Moodle's `public/mod/cms` directory. From the plugin
+   directory, install its dependencies using a temporary manifest.
+   First ensure that `composer.local.json` and `composer.local.lock` do not already exist:
 
-https://docs.moodle.org/en/Installing_plugins
+   ```sh
+   cp composer.json composer.local.json &&
+   cp composer.lock composer.local.lock &&
+   COMPOSER=composer.local.json composer remove moodle/lms --no-update --no-interaction &&
+   COMPOSER=composer.local.json composer install --no-dev --no-interaction &&
+   rm composer.local.json composer.local.lock
+   ```
+
+   This bypasses the Moodle requirement only for the local dependency installation; the original
+   `composer.json` and `composer.lock` remain unchanged. If a command fails, remove the temporary files
+   before retrying.
+
+Then run the Moodle upgrade as normal. See the
+[Moodle plugin installation documentation](https://docs.moodle.org/en/Installing_plugins).
 
 Step 2: Create a new content type
 -----------------------------------

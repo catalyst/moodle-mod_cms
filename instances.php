@@ -21,6 +21,7 @@
  * @copyright   Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 use core_reportbuilder\local\filters\select;
 use core_reportbuilder\system_report_factory;
 use mod_cms\local\model\cms_types;

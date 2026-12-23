@@ -670,7 +670,10 @@ class userlist extends base_mod_cms {
     public static function restore_define_structure(array $paths, \restore_cms_activity_structure_step $stepslib): array {
         $processor = new restore\userlist($stepslib);
 
-        $element = new \restore_path_element('restore_ds_userlist_config', '/activity/cms/cms_types/config_datasources/userlistconfig');
+        $element = new \restore_path_element(
+            'restore_ds_userlist_config',
+            '/activity/cms/cms_types/config_datasources/userlistconfig'
+        );
         $element->set_processing_object($processor);
         $paths[] = $element;
 
