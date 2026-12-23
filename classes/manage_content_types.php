@@ -265,7 +265,8 @@ class manage_content_types {
                 if (empty($data->id)) {
                     $instance = $this->create($data);
                     $id = $instance->get('id');
-                } else { // Update existing.
+                } else {
+                    // Update existing.
                     $this->update($id, $data);
                 }
 

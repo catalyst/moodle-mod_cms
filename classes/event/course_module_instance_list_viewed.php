@@ -22,6 +22,7 @@
  * @copyright   Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_cms\event;
 
 use core\event\course_module_instance_list_viewed as core_course_module_instance_list_viewed;

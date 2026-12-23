@@ -125,10 +125,22 @@ class cms_instance extends base {
     protected function get_available_filters(): array {
         $cms = $this->get_table_alias('cms');
 
-        $filters[] = (new filter(text::class, 'name', new lang_string('instances:name', 'mod_cms'), $this->get_entity_name(), "{$cms}.name"))
+        $filters[] = (new filter(
+            text::class,
+            'name',
+            new lang_string('instances:name', 'mod_cms'),
+            $this->get_entity_name(),
+            "{$cms}.name"
+        ))
             ->add_joins($this->get_instance_joins());
 
-        $filters[] = (new filter(select::class, 'type', new lang_string('instances:type', 'mod_cms'), $this->get_entity_name(), "{$cms}.typeid"))
+        $filters[] = (new filter(
+            select::class,
+            'type',
+            new lang_string('instances:type', 'mod_cms'),
+            $this->get_entity_name(),
+            "{$cms}.typeid"
+        ))
             ->add_joins($this->get_instance_joins())
             ->set_options_callback(static function (): array {
                 global $DB;

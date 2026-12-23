@@ -286,7 +286,10 @@ final class datasource_roles_test extends \advanced_testcase {
                             'description' => '',
                             'profileimageurlsmall' => $this->get_avatar_url($users['marysue']),
                             'profileimageurl' => $this->get_avatar_url($users['marysue'], 1),
-                            'profileurl' => (new \moodle_url('/user/view.php', ['id' => $users['marysue']->id, 'course' => $courseid]))->out(false),
+                            'profileurl' => (new \moodle_url(
+                                '/user/view.php',
+                                ['id' => $users['marysue']->id, 'course' => $courseid]
+                            ))->out(false),
                             'roles' => ['teacher', 'student'],
                         ],
                     ],
@@ -307,7 +310,10 @@ final class datasource_roles_test extends \advanced_testcase {
                             'description' => '',
                             'profileimageurlsmall' => $this->get_avatar_url($users['marysue']),
                             'profileimageurl' => $this->get_avatar_url($users['marysue'], 1),
-                            'profileurl' => (new \moodle_url('/user/view.php', ['id' => $users['marysue']->id, 'course' => $courseid]))->out(false),
+                            'profileurl' => (new \moodle_url(
+                                '/user/view.php',
+                                ['id' => $users['marysue']->id, 'course' => $courseid]
+                            ))->out(false),
                             'roles' => ['teacher', 'student'],
                         ],
                         (object) [
@@ -322,7 +328,10 @@ final class datasource_roles_test extends \advanced_testcase {
                             'description' => '',
                             'profileimageurlsmall' => $this->get_avatar_url($users['garydue']),
                             'profileimageurl' => $this->get_avatar_url($users['garydue'], 1),
-                            'profileurl' => (new \moodle_url('/user/view.php', ['id' => $users['garydue']->id, 'course' => $courseid]))->out(false),
+                            'profileurl' => (new \moodle_url(
+                                '/user/view.php',
+                                ['id' => $users['garydue']->id, 'course' => $courseid]
+                            ))->out(false),
                             'roles' => ['student'],
                         ],
                     ],
