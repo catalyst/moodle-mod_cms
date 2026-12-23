@@ -27,7 +27,10 @@ use core_course\local\entity\content_item;
 use mod_cms\local\lib;
 
 defined('MOODLE_INTERNAL') || die();
-require_once(__DIR__ . '/vendor/autoload.php');
+$autoloadpath = __DIR__ . '/vendor/autoload.php';
+if (file_exists($autoloadpath)) {
+    require_once($autoloadpath);
+}
 
 /**
  *  Triggered as soon as practical on every moodle bootstrap after config has

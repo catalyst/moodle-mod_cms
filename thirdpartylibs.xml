@@ -1,25 +1,32 @@
 <?xml version="1.0"?>
 <libraries>
   <library>
-    <location>vendor/symfony/yaml</location>
-    <name>yaml</name>
-    <version>v3.4</version>
+    <location>vendor/symfony/deprecation-contracts</location>
+    <name>A generic function and convention to trigger deprecation notices</name>
+    <version>v3.8.1</version>
     <license>MIT</license>
-    <licenseversion></licenseversion>
+    <licenseversion/>
   </library>
   <library>
     <location>vendor/symfony/polyfill-ctype</location>
     <name>Symfony polyfill for ctype functions</name>
-    <version>1.26.0</version>
+    <version>v1.37.0</version>
     <license>MIT</license>
-    <licenseversion></licenseversion>
+    <licenseversion/>
+  </library>
+  <library>
+    <location>vendor/symfony/yaml</location>
+    <name>Loads and dumps YAML files</name>
+    <version>v7.4.27</version>
+    <license>MIT</license>
+    <licenseversion/>
   </library>
   <library>
     <location>vendor/composer</location>
     <location>vendor/autoload.php</location>
     <name>Dependency Manager</name>
-    <version></version>
+    <version/>
     <license>MIT</license>
-    <licenseversion></licenseversion>
+    <licenseversion/>
   </library>
 </libraries>
