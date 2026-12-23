@@ -234,12 +234,11 @@ class renderer {
     /**
      * Get a Mustache engine suitable for use with this renderer.
      *
-     * @return \Mustache_Engine
+     * @return \Mustache\Engine
      */
-    public static function get_mustache(): \Mustache_Engine {
-        $mustache = new \Mustache_Engine([
+    public static function get_mustache(): \Mustache\Engine {
+        $mustache = new \Mustache\Engine([
             'escape' => 's',
-            'pragmas' => [\Mustache_Engine::PRAGMA_BLOCKS],
         ]);
         return $mustache;
     }
