@@ -209,4 +209,18 @@ final class renderer_test extends \advanced_testcase {
         $dscache = \cache::make('mod_cms', 'cms_content_images');
         $this->assertNotFalse($dscache->get($dskey));
     }
+
+    /**
+     * Test that the mustache engine is the namespaced engine and escapes output.
+     *
+     * @covers \mod_cms\local\renderer::get_mustache
+     * @covers \mod_cms\local\renderer::validate_template
+     */
+    public function test_get_mustache(): void {
+        $mustache = renderer::get_mustache();
+        $this->assertInstanceOf(\Mustache\Engine::class, $mustache);
+        $this->assertEquals('&lt;b&gt;', $mustache->render('{{a}}', ['a' => '<b>']));
+        $this->assertTrue(renderer::validate_template('Hello {{name}}'));
+        $this->assertNotTrue(renderer::validate_template('Hello {{#name}}'));
+    }
 }
